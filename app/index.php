@@ -3,40 +3,22 @@
 require_once 'inc/page.inc.php';
 
 $page = new HTMLPage('Le jeu des allumettes');
+const NB_ALLUMETTES = 21;
 
-const NOMBRE_ALLUMETTES = 21;
 
-function generateOption(int $selected = NOMBRE_ALLUMETTES): string
-{
-    foreach (range(0, 21) as $value) {
-        echo $value;
-    }
-    return $optionSelect;
+for ($i = 0; $i < NB_ALLUMETTES; $i++) {
+        echo "il y a " . NB_ALLUMETTES . " allumettes";
 }
 
-$selectedAttribute = ($selected === $value) ? "selected" : "";
 
-$optionSelect .= <<<HTML
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    $take =htmlspecialchars($_POST["$value"] ?? "0");
+}
 
-            <input type="hidden name "remaining" value = "$value" $selectedAttribute>$value</input>
-        HTML;
-
-echo $nbAllumettesRestantes = NOMBRE_ALLUMETTES - $take;
+Au premier affichage de la page, dessinez les 21 allumettes avec une boucle, et écrivez leur nombre.
 
 
-$optionSelect = generateOption($take);
-
-$formulaire = <<<HTML
-<form action="/" method="POST">
-            <section>
-                 <label class="sr-only" for="longueur">combien souhaitez vous prendre ? /label>
-                    <select id="nombre d'allumettes" name="nombre d'allumettes">
-                    
-                    </select>
-            </section>
-</form>
-HTML;
-
-
-echo $formulaire;
 echo $page->render();
+
+Ajoutez un formulaire qui envoie en POST le nombre d'allumettes retirées (take) et le nombre d'allumettes restantes (remaining, dans un champ caché).
+Quand le formulaire est envoyé, recalculez le nombre d'allumettes restantes et redessinez-les.
